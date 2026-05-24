@@ -1,0 +1,42 @@
+/* Botão */
+.svg-button {
+  width: 7vh;
+  position: relative;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  object-fit: contain;
+  overflow: visible;
+}
+
+.svg-button:hover {
+  transform: scale(1.1);
+  transition: width 1s ease-in-out;
+}
+
+.svg-button:hover .inner-icon {
+  color: var(--cor-menu);
+  transition: width 0.5s ease-in-out;
+}
+
+/* Logo (imagem) */
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Ícone lucide */
+.inner-icon {
+  position: absolute;
+  width: 5vh;
+  color: var(--cor-corvo);
+  pointer-events: none;
+}
+

@@ -1,0 +1,166 @@
+/* =========================================
+   BASE DO HEADER
+========================================= */
+
+.header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+}
+
+.header-wrapper {
+  height: 10vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+}
+
+/* Hamburger Menu */
+.icon-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.header-logo {
+  text-decoration: none;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  display: flex;
+  gap: 4px;
+  letter-spacing: 1px;
+  color: var(--text-color);
+}
+
+.header-logo .last-name:hover {
+  color: var(--text-color-hover);
+  transition: color 0.1s ease;
+}
+
+.header-logo .last-name {
+  position: relative;
+  display: inline-block;
+  transition: color 0.1s ease;
+}
+
+/* Deixa o texto original invisível no hover */
+.header-logo:hover .last-name {
+  color: transparent;
+}
+
+/* Coloca o texto CUERVO por cima */
+.header-logo .last-name::after {
+  content: attr(data-alt);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text-color-hover);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Mostra CUERVO no hover */
+.header-logo:hover .last-name::after {
+  opacity: 1;
+}
+
+/* Tema */
+.navbar-theme-icon {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+.navbar-theme-icon.rotating {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   HEADER COMPONENTS (Tema, Bandeira, Ícone)
+========================================= */
+
+.header-components {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+
+  gap: 1.2rem !important;
+
+  margin-left: auto !important; 
+  margin-right: 0 !important;
+
+  height: auto !important;
+
+  padding-right: 50px;
+}
+
+.header-components > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.header-components > #theme:hover{
+  transform: scale(1.2);
+  transition: transform 0.1s ease-in;
+}
+
+.header-components > #flag:hover{
+  transform: scale(1.2);
+  transition: transform 0.1s ease-in;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .header-wrapper {
+    padding: 0 0.8rem;
+    height: 9vh;
+  }
+
+  .header-logo {
+    font-size: 18px;
+    gap: 3px;
+  }
+
+  .header-components {
+    gap: 0.8rem !important;      /* espaçamento menor */
+    padding-right: 10px !important;
+  }
+
+  .header-components > * {
+    transform: scale(0.9);        /* reduz cada item levemente */
+  }
+
+  .navbar-theme-icon {
+    transform: scale(0.95);
+  }
+
+  .svg-button {
+    width: 5.5vh !important;
+  }
+
+  .svg-button:hover {
+    width: 6vh !important;
+  }
+
+  .inner-icon {
+    width: 4vh !important;
+  }
+}
